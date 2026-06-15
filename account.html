@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account page - Floral Fantasies❀</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .form-container {
+      background: #fff; width: 340px; height: auto;
+      text-align: center; padding: 30px 25px; margin: auto;
+      box-shadow: 0 0 20px 0px rgba(0,0,0,0.1); border-radius: 12px;
+    }
+    .form-container h2 { font-size: 22px; color: #AA336A; margin-bottom: 6px; }
+    .form-container .subtitle { font-size: 13px; color: #888; margin-bottom: 20px; }
+    .form-container form { display: none; }
+    .form-container form.active-form { display: block; }
+    .form-container form input {
+      width: 100%; height: 40px; margin: 7px 0; padding: 0 14px;
+      border: 1px solid #ddd; border-radius: 8px;
+      font-family: 'Poppins', sans-serif; font-size: 13px;
+      outline: none; transition: border 0.3s; box-sizing: border-box;
+    }
+    .form-container form input:focus { border-color: #AA336A; }
+    .form-container form .btn {
+      width: 100%; border: none; cursor: pointer;
+      margin: 14px 0 6px; padding: 11px; border-radius: 25px;
+      font-size: 14px; font-family: 'Poppins', sans-serif;
+    }
+    .error-msg { color: #e74c3c; font-size: 12px; margin: 4px 0; text-align: left; display: none; }
+    .switch-box { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee; font-size: 13px; color: #555; }
+    .switch-box a { color: #AA336A; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .switch-box a:hover { text-decoration: underline; }
+    .success-popup {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5); display: flex;
+      align-items: center; justify-content: center;
+      z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .success-popup.show { opacity: 1; pointer-events: all; }
+    .success-box {
+      background: #fff; border-radius: 16px; padding: 40px 35px;
+      text-align: center; max-width: 320px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .success-box i { font-size: 55px; color: #AA336A; margin-bottom: 15px; }
+    .success-box h3 { color: #333; margin-bottom: 8px; font-size: 20px; }
+    .success-box p { color: #777; font-size: 13px; margin-bottom: 20px; }
+    .success-box button {
+      background: #AA336A; color: #fff; border: none;
+      padding: 10px 30px; border-radius: 25px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-size: 14px;
+      transition: background 0.3s; width: auto; margin: 0;
+    }
+    .success-box button:hover { background: #563434; }
+    .cart-badge { position: relative; display: inline-block; }
+    .cart-count {
+      position: absolute; top: -8px; right: -8px;
+      background: #AA336A; color: white; border-radius: 50%;
+      width: 18px; height: 18px; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+    .loading-btn { opacity: 0.7; cursor: not-allowed !important; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+  <div class="navbar">
+    <div class="logo"><img src="images/logo.png" width="125px"></div>
+    <nav>
+      <ul id="MenuItems">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+    <a href="cart.html" class="cart-badge">
+      <img src="images/cart.png" width="30px" height="30px">
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+    <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+  </div>
+  </div>
+
+  <div class="account-page">
+    <div class="container">
+      <div class="row">
+        <div class="col-2"><img src="images/image1.png" width="80%"></div>
+        <div class="col-2">
+          <div class="form-container">
+
+            <!-- LOGIN FORM -->
+            <form id="LoginForm" class="active-form" onsubmit="handleLogin(event)">
+              <h2>Welcome Back 🌸</h2>
+              <p class="subtitle">Login to your Floral Fantasies account</p>
+              <input type="email" id="loginEmail" placeholder="Email Address" required>
+              <input type="password" id="loginPassword" placeholder="Password" required>
+              <p class="error-msg" id="loginError">Invalid email or password. Please try again.</p>
+              <button type="submit" class="btn" id="loginBtn">Login</button>
+              <a href="#" style="font-size:12px; color:#AA336A;">Forgot password?</a>
+              <div class="switch-box">
+                New to Floral Fantasies? <a onclick="showRegister()">Create an account first</a>
+              </div>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="RegForm" onsubmit="handleRegister(event)">
+              <h2>Create Account ✨</h2>
+              <p class="subtitle">Join Floral Fantasies today</p>
+              <input type="text" id="regUsername" placeholder="Full Name" required>
+              <input type="email" id="regEmail" placeholder="Email Address" required>
+              <input type="password" id="regPassword" placeholder="Password" required>
+              <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+              <p class="error-msg" id="registerError">Passwords do not match.</p>
+              <button type="submit" class="btn" id="registerBtn">Create Account</button>
+              <div class="switch-box">
+                Already registered? <a onclick="showLogin()">Log in here</a>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="success-popup" id="successPopup">
+    <div class="success-box">
+      <i class="fa fa-check-circle"></i>
+      <h3 id="popupTitle">Success!</h3>
+      <p id="successMsg">Welcome to Floral Fantasies! 🌸</p>
+      <button onclick="closePopup()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!----- footer ------>
+  <div class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="footer-col-1">
+          <h3>Download Our App</h3>
+          <p>Download App for Android and ios mobile phone.</p>
+          <div class="app-logo">
+            <img src="images/play-store.png">
+            <img src="images/app-store.png">
+          </div>
+        </div>
+        <div class="footer-col-2">
+          <img src="images/logo-white.png">
+          <p>Our purpose is to make the allure and artistry of fine Fragrances accessible to everyone.</p>
+        </div>
+        <div class="footer-col-3">
+          <h3>Created By</h3>
+          <ul><li>Yusra Emaan</li></ul>
+        </div>
+        <div class="footer-col-4">
+          <h3>Follow us</h3>
+          <ul><li>Facebook</li><li>Twitter</li><li>Instagram</li><li>YouTube</li></ul>
+        </div>
+      </div>
+      <hr>
+      <p class="copyright">&#169;Copyright 2025 - Floral Fantasies</p>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:3000/api';
+
+    // Removed automatic redirect so account page can always open.
+    const loggedUser = JSON.parse(localStorage.getItem('floralUser'));
+
+    var MenuItems = document.getElementById("MenuItems");
+    MenuItems.style.maxHeight = "0px";
+    function menutoggle(){
+      MenuItems.style.maxHeight = MenuItems.style.maxHeight == "0px" ? "200px" : "0px";
+    }
+
+    // Cart badge
+    function updateBadge() {
+      var cart = JSON.parse(localStorage.getItem('floralCart')) || [];
+      var total = cart.reduce(function(s,i){ return s + i.qty; }, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+    updateBadge();
+
+    // Tab switching
+    function showRegister(){
+      document.getElementById('RegForm').classList.add('active-form');
+      document.getElementById('LoginForm').classList.remove('active-form');
+      clearErrors();
+    }
+    function showLogin(){
+      document.getElementById('LoginForm').classList.add('active-form');
+      document.getElementById('RegForm').classList.remove('active-form');
+      clearErrors();
+    }
+    function clearErrors(){
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('registerError').style.display = 'none';
+    }
+
+    // REGISTER — connected to Node.js API
+    async function handleRegister(e) {
+      e.preventDefault();
+      var name    = document.getElementById('regUsername').value.trim();
+      var email   = document.getElementById('regEmail').value.trim();
+      var pass    = document.getElementById('regPassword').value;
+      var confirm = document.getElementById('regConfirmPassword').value;
+      var errEl   = document.getElementById('registerError');
+      var btn     = document.getElementById('registerBtn');
+
+      if (pass !== confirm) {
+        errEl.textContent = "Passwords do not match. Please try again.";
+        errEl.style.display = 'block'; return;
+      }
+      if (pass.length < 6) {
+        errEl.textContent = "Password must be at least 6 characters.";
+        errEl.style.display = 'block'; return;
+      }
+
+      btn.textContent = 'Creating...';
+      btn.classList.add('loading-btn');
+
+      try {
+        var res = await fetch(API + '/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name: name, email: email, password: pass })
+        });
+        var data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('floralUser', JSON.stringify({
+            user_id: data.user_id || null,
+            full_name: name,
+            email: email
+          }));
+          errEl.style.display = 'none';
+          document.getElementById('popupTitle').textContent = 'Account Created!';
+          document.getElementById('successMsg').textContent = 'Welcome, ' + name + '! Your account has been saved to database successfully. 🌸';
+          document.getElementById('successPopup').classList.add('show');
+          document.getElementById('RegForm').reset();
+        } else {
+          errEl.textContent = data.message;
+          errEl.style.display = 'block';
+        }
+      } catch(err) {
+        errEl.textContent = 'Server error. Make sure backend is running!';
+        errEl.style.display = 'block';
+      }
+
+      btn.textContent = 'Create Account';
+      btn.classList.remove('loading-btn');
+    }
+
+    // LOGIN — connected to Node.js API
+    async function handleLogin(e) {
+      e.preventDefault();
+      var email = document.getElementById('loginEmail').value.trim();
+      var pass  = document.getElementById('loginPassword').value;
+      var errEl = document.getElementById('loginError');
+      var btn   = document.getElementById('loginBtn');
+
+      btn.textContent = 'Logging in...';
+      btn.classList.add('loading-btn');
+
+      try {
+        var res = await fetch(API + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: pass })
+        });
+        var data = await res.json();
+
+        if (data.success) {
+          // Save user to localStorage
+          localStorage.setItem('floralUser', JSON.stringify(data.user));
+          errEl.style.display = 'none';
+          document.getElementById('popupTitle').textContent = 'Welcome Back!';
+          document.getElementById('successMsg').textContent = 'Hello, ' + data.user.full_name + '! You have logged in successfully. 🌸';
+          document.getElementById('successPopup').classList.add('show');
+          document.getElementById('LoginForm').reset();
+        } else {
+          errEl.style.display = 'block';
+        }
+      } catch(err) {
+        errEl.textContent = 'Server error. Make sure backend is running!';
+        errEl.style.display = 'block';
+      }
+
+      btn.textContent = 'Login';
+      btn.classList.remove('loading-btn');
+    }
+
+    function closePopup(){
+      document.getElementById('successPopup').classList.remove('show');
+      window.location.href = 'index.html';
+    }
+
+    function logout(){
+      localStorage.removeItem('floralUser');
+      alert('Logged out successfully');
+      window.location.href='index.html';
+    }
+  </script>
+</body>
+</html>

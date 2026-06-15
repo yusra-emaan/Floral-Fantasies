@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All products - Floral Fantasies❀</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .col-4 .add-to-cart-btn {
+      display: block; width: 100%; background: #AA336A; color: #fff;
+      border: none; padding: 8px 0; border-radius: 20px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-size: 13px; margin-top: 8px;
+      transition: background 0.3s;
+    }
+    .col-4 .add-to-cart-btn:hover { background: #563434; }
+    .col-4 .qty-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .col-4 .qty-row input {
+      width: 50px; height: 30px; padding: 0 6px;
+      border: 1px solid #AA336A; border-radius: 4px;
+      font-size: 14px; text-align: center;
+      font-family: 'Poppins', sans-serif; outline: none;
+    }
+    .cart-badge { position: relative; display: inline-block; }
+    .cart-count {
+      position: absolute; top: -8px; right: -8px;
+      background: #AA336A; color: white; border-radius: 50%;
+      width: 18px; height: 18px; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+    .toast {
+      position: fixed; bottom: 30px; right: 30px;
+      background: #AA336A; color: #fff; padding: 12px 22px;
+      border-radius: 25px; font-size: 14px; font-family: 'Poppins', sans-serif;
+      opacity: 0; transition: opacity 0.4s; z-index: 9999; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+  <div class="navbar">
+    <div class="logo"><img src="images/logo.png" width="125px"></div>
+    <nav>
+      <ul id="MenuItems">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html" id="accountLink">Account</a></li>
+      </ul>
+    </nav>
+    <a href="cart.html" class="cart-badge">
+      <img src="images/cart.png" width="30px" height="30px">
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+    <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+  </div>
+  </div>
+
+  <div class="small-container">
+  <div class="row row-2">
+    <h2>All Products</h2>
+    <select>
+      <option>Default Shorting</option>
+      <option>Short by price</option>
+      <option>Short by popularity</option>
+      <option>Short by rating</option>
+      <option>Short by sale</option>
+    </select>
+  </div>
+
+  <div class="row">
+
+    <div class="col-4">
+      <a href="products-details.html"><img src="images/product-1.jpeg"></a>
+      <a href="products-details.html"><h4>Good Girl👠</h4></a>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></div>
+      <p>$50.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-1" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(1,'qty-1','Good Girl👠',50.00,'images/product-1.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-2.jpeg">
+      <h4>Chance Channel🍓</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half"></i><i class="fa fa-star-o"></i></div>
+      <p>$33.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-2" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(2,'qty-2','Chance Channel🍓',33.00,'images/product-2.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-3.jpeg">
+      <h4>Miss Dior🎀</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i></div>
+      <p>$46.70</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-3" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(3,'qty-3','Miss Dior🎀',46.70,'images/product-3.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-4.jpeg">
+      <h4>l'interdit Givenchy🥀</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></div>
+      <p>$50.50</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-4" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(4,'qty-4',&quot;l'interdit Givenchy🥀&quot;,50.50,'images/product-4.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-5.jpeg">
+      <h4>Ellis Brooklyn SWEET🧁</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></div>
+      <p>$50.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-5" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(5,'qty-5','Ellis Brooklyn SWEET🧁',50.00,'images/product-5.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-6.jpeg">
+      <h4>Viva La Juicy👢</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half"></i><i class="fa fa-star-o"></i></div>
+      <p>$60.04</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-6" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(6,'qty-6','Viva La Juicy👢',60.04,'images/product-6.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-7.jpeg">
+      <h4>Tocca Cleopatra🌙</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i></div>
+      <p>$44.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-7" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(7,'qty-7','Tocca Cleopatra🌙',44.00,'images/product-7.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-8.jpeg">
+      <h4>Delina Marly🌸</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></div>
+      <p>$50.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-8" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(8,'qty-8','Delina Marly🌸',50.00,'images/product-8.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-9.jpeg">
+      <h4>Gucci Guilty🖤</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></div>
+      <p>$70.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-9" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(9,'qty-9','Gucci Guilty🖤',70.00,'images/product-9.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-10.jpeg">
+      <h4>Dior Sauvage⚡</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half"></i><i class="fa fa-star-o"></i></div>
+      <p>$65.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-10" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(10,'qty-10','Dior Sauvage⚡',65.00,'images/product-10.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-11.jpeg">
+      <h4>Valentino🍒</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i></div>
+      <p>$54.06</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-11" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(11,'qty-11','Valentino🍒',54.06,'images/product-11.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+    <div class="col-4">
+      <img src="images/product-12.jpeg">
+      <h4>Victoria's Secret Tease🍩</h4>
+      <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></div>
+      <p>$50.00</p>
+      <div class="qty-row"><label style="font-size:13px;color:#555">Qty:</label><input type="number" id="qty-12" value="1" min="1"></div>
+      <button class="add-to-cart-btn" onclick="addToCart(12,'qty-12',&quot;Victoria's Secret Tease🍩&quot;,50.00,'images/product-12.jpeg')">🛒 Add to Cart</button>
+    </div>
+
+  </div>
+  <div class="page-btn">
+    <span>1</span><span>2</span><span>3</span><span>4</span><span>&#8594;</span>
+  </div>
+  </div>
+
+  <!------- footer ------->
+  <div class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="footer-col-1">
+          <h3>Download Our App</h3>
+          <p>Download App for Android and ios mobile phone.</p>
+          <div class="app-logo">
+            <img src="images/play-store.png">
+            <img src="images/app-store.png">
+          </div>
+        </div>
+        <div class="footer-col-2">
+          <img src="images/logo-white.png">
+          <p>Our purpose is to make the allure and artistry of fine Fragrances accessible to everyone.</p>
+        </div>
+        <div class="footer-col-3">
+          <h3>Created By</h3>
+          <ul><li>Yusra Emaan</li></ul>
+        </div>
+        <div class="footer-col-4">
+          <h3>Follow us</h3>
+          <ul><li>Facebook</li><li>Twitter</li><li>Instagram</li><li>YouTube</li></ul>
+        </div>
+      </div>
+      <hr>
+      <p class="copyright">&#169;Copyright 2025 - Floral Fantasies</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = 'http://localhost:3000/api';
+
+    var MenuItems = document.getElementById("MenuItems");
+    MenuItems.style.maxHeight = "0px";
+    function menutoggle() {
+      MenuItems.style.maxHeight = MenuItems.style.maxHeight == "0px" ? "200px" : "0px";
+    }
+
+    // Navbar user name
+    var currentUser = JSON.parse(localStorage.getItem('floralUser'));
+    if (currentUser) {
+      var accLink = document.getElementById('accountLink');
+      if (accLink) accLink.textContent = currentUser.full_name || 'Account';
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function(){ t.classList.remove('show'); }, 2500);
+    }
+
+    async function updateBadge() {
+      var badgeEl = document.getElementById('cartCount');
+      if (!badgeEl) return;
+      var user = JSON.parse(localStorage.getItem('floralUser'));
+      if (!user) {
+        var localCart = JSON.parse(localStorage.getItem('floralCart')) || [];
+        badgeEl.textContent = localCart.reduce(function(s,i){ return s+(i.qty||0); }, 0);
+        return;
+      }
+      try {
+        var res = await fetch(API + '/cart/' + user.user_id);
+        var data = await res.json();
+        badgeEl.textContent = data.success && data.cart
+          ? data.cart.reduce(function(s,i){ return s+Number(i.quantity||0); }, 0)
+          : '0';
+      } catch(e) { badgeEl.textContent = '0'; }
+    }
+
+    async function addToCart(productId, qtyInputId, productName, price, imgSrc) {
+      var qty = parseInt(document.getElementById(qtyInputId).value) || 1;
+      var user = JSON.parse(localStorage.getItem('floralUser'));
+
+      if (user) {
+        try {
+          var res = await fetch(API + '/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: user.user_id, product_id: productId, quantity: qty })
+          });
+          var data = await res.json();
+          if (data.success) { showToast('✅ ' + productName + ' added to cart!'); updateBadge(); }
+          else showToast('❌ ' + (data.message || 'Could not add'));
+        } catch(e) { showToast('❌ Server error!'); }
+        return;
+      }
+
+      // Guest
+      var cart = JSON.parse(localStorage.getItem('floralCart')) || [];
+      var idx = cart.findIndex(function(i){ return i.product_id === productId; });
+      if (idx >= 0) { cart[idx].qty += qty; }
+      else { cart.push({ product_id: productId, name: productName, price: price, img: imgSrc, qty: qty }); }
+      localStorage.setItem('floralCart', JSON.stringify(cart));
+      showToast('🛍️ ' + productName + ' added! Login to save permanently.');
+      updateBadge();
+    }
+
+    updateBadge();
+  </script>
+
+</body>
+</html>
